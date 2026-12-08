@@ -1,0 +1,29 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Job {
+  id           String    @id
+  originalName String
+  tool         String
+  status       String    @default("queued")
+  progress     Int       @default(0)
+  outputName   String?
+  outputExt    String?
+  outputSize   Int?
+  error        String?
+  result       String?
+  site         String?
+  stage        String?
+  sourceUrl    String?
+  expired      Boolean   @default(false)
+  createdAt    DateTime  @default(now())
+  finishedAt   DateTime?
+
+  @@index([createdAt])
+}

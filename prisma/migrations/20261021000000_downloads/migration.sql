@@ -1,0 +1,4 @@
+-- AlterTable
+ALTER TABLE "Job" ADD COLUMN "site" TEXT;
+ALTER TABLE "Job" ADD COLUMN "stage" TEXT;
+ALTER TABLE "Job" ADD COLUMN "sourceUrl" TEXT;
